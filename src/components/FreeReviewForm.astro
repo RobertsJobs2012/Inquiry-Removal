@@ -115,12 +115,12 @@ const { defaultSource = "", defaultContext = "" } = Astro.props;
       data-review-step="2"
       tabindex="-1"
     >
-      <legend>What are you preparing for?</legend>
-      <p>Pick the closest match. It helps us put your inquiry concerns in context.</p>
+      <legend>What brings you in?</legend>
+      <p>Pick the closest match, then tell us what happened with the inquiry.</p>
       <fieldset
         class="choice-grid native-choice-grid"
-        aria-label="What are you preparing for?"
-        toolparamdescription="The goal the visitor is preparing for."
+        aria-label="What brings you in?"
+        toolparamdescription="The visitor’s reason for requesting the review."
       >
         {GOALS.map((goal) => (
           <label class="form-choice">
@@ -289,10 +289,10 @@ const { defaultSource = "", defaultContext = "" } = Astro.props;
         Continue <span>→</span>
       </button>
       <button class="button" type="submit" data-review-submit hidden>
-        Submit My Free Review <span>→</span>
+        Send My Free Review Request <span>→</span>
       </button>
       <button class="button review-noscript-submit" type="submit">
-        Submit My Free Review <span>→</span>
+        Send My Free Review Request <span>→</span>
       </button>
     </div>
   </div>
@@ -515,7 +515,7 @@ const { defaultSource = "", defaultContext = "" } = Astro.props;
     if (reviewAutoNote)
       reviewAutoNote.textContent =
         reviewStep === reviewSteps.length - 1
-          ? "Nothing is sent until you select Submit My Free Review."
+          ? "Nothing is sent until you select Send My Free Review Request."
           : "You can go back without losing your answers.";
     if (moveFocus && reviewStep > 0)
       window.dispatchEvent(new CustomEvent(GA4_REVIEW_STEP, { detail: reviewStep + 1 }));
@@ -701,7 +701,7 @@ const { defaultSource = "", defaultContext = "" } = Astro.props;
     reviewSending = true;
     window.dispatchEvent(new Event(GA4_REVIEW_SUBMIT_ATTEMPT));
 
-    const originalLabel = reviewSubmit?.innerHTML ?? "Submit My Free Review";
+    const originalLabel = reviewSubmit?.innerHTML ?? "Send My Free Review Request";
     if (reviewSubmit) {
       reviewSubmit.disabled = true;
       reviewSubmit.textContent = "Sending your request…";

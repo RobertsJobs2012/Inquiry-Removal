@@ -61,6 +61,11 @@ for (const [url, revision] of Object.entries(plan)) {
   }
   const h1 = [...html.matchAll(/<h1(?:\s[^>]*)?>([\s\S]*?)<\/h1>/g)];
   assert.equal(h1.length, 1, url + " H1 count");
+  if (revision.supporting) {
+    const paragraphs = [...html.matchAll(/<p(?:\s[^>]*)?>([\s\S]*?)<\/p>/g)]
+      .map(([, content]) => decode(content.replace(/<[^>]*>/g, "")).replace(/\s+/g, " ").trim());
+    assert.ok(paragraphs.includes(revision.supporting), url + " visible opening copy");
+  }
   if (url in coreSearchLanguage) {
     const [titlePhrase, headlinePhrase] = coreSearchLanguage[url];
     assert.match(title, titlePhrase, url + " search title topic");
@@ -68,8 +73,9 @@ for (const [url, revision] of Object.entries(plan)) {
   }
   if (url === "/") {
     const opening = html.match(/<p class="hero-summary">([\s\S]*?)<\/p>/)?.[1] ?? "";
-    assert.match(decode(opening), /^Our hard inquiry removal service/i);
-    assert.match(decode(opening), /from your credit reports/i);
+    assert.equal(decode(opening).trim(), revision.supporting);
+    assert.match(decode(opening), /if you hire us, we prepare and send disputes/i);
+    assert.match(html, /What Our Hard Inquiry Removal Service Handles/);
   }
   assert.equal(
     decode(h1[0][1].replace(/<[^>]*>/g, "").trim()),

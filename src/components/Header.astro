@@ -1,5 +1,6 @@
 ---
-const { dark = false, announcement = false } = Astro.props;
+import AppearanceSelect from "./AppearanceSelect.astro";
+const { dark = false, announcement = true } = Astro.props;
 const nav = [
   ["How It Works", "/how-it-works/"],
   ["Situations", "/situations-we-handle/"],
@@ -30,10 +31,9 @@ const isCurrent = (href: string) =>
   data-header
 >
   {announcement && (
-    <a class="announcement-bar" href="#free-review">
-      <span>100,437 Hard Inquiries Removed Since 2015</span>
-      <strong>Get My Free Review →</strong>
-    </a>
+    <p class="announcement-bar">
+      Hard Inquiry Specialists · Nationwide · All 3 Credit Bureaus
+    </p>
   )}
   <div class="nav-shell">
     <a class="wordmark" href="/" aria-label="Inquiry Removal home">
@@ -65,6 +65,7 @@ const isCurrent = (href: string) =>
       ))}
     </nav>
     <div class="nav-actions">
+      <AppearanceSelect placement="desktop" />
       <a
         class="phone-link"
         href="tel:+16023776626"
@@ -113,6 +114,8 @@ const isCurrent = (href: string) =>
         </a>
       ))}
     </div>
+
+    <AppearanceSelect placement="mobile" />
 
     <p class="mobile-nav__section-label">More</p>
     <div class="mobile-nav__secondary">
@@ -352,7 +355,7 @@ const isCurrent = (href: string) =>
     }
     if (event.key !== "Tab" || !header) return;
     const focusable = Array.from(
-      header.querySelectorAll<HTMLElement>("a[href], button:not([disabled])"),
+      header.querySelectorAll<HTMLElement>("a[href], button:not([disabled]), select:not([disabled])"),
     ).filter((item) => item.offsetParent !== null);
     const first = focusable[0];
     const last = focusable[focusable.length - 1];

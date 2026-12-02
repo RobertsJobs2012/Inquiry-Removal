@@ -24,6 +24,21 @@ const isResource = page.category === "resources";
 const isArticle = page.kind === "article";
 const tool = guideToolMode(page.slug);
 const hasPractical = Boolean(tool || practicalGuides[page.slug]?.length);
+const isFraudGuide = page.slug === "identity-theft-inquiries";
+const heroUtility = isFraudGuide
+  ? { href: "https://www.identitytheft.gov/Steps", label: "Protect My Credit" }
+  : tool
+    ? {
+        href: "#practical-tools",
+        label: tool === "age"
+          ? "Estimate When It Falls Off"
+          : tool === "letter"
+            ? "Get the Free Letter Sample"
+            : "Use the Free Inquiry Worksheet",
+      }
+    : page.slug === "best-hard-inquiry-removal-services"
+      ? { href: "#practical-next-steps", label: "Compare Prices and Scope" }
+      : undefined;
 const breadcrumbName = isResource ? "Resources" : "Situations We Handle";
 const breadcrumbLabel = isResource ? "Resources" : "Situations";
 const breadcrumbHref = isResource ? "/resources/" : "/situations-we-handle/";
@@ -140,7 +155,7 @@ const schema = [
             </section>
           )}
           <p class="guide-hero__support">{page.supporting}</p>
-          {page.slug === "identity-theft-inquiries" && (
+          {isFraudGuide && (
             <p class="guide-safety-first">
               Protect yourself first:{" "}
               <a href="https://www.identitytheft.gov/">
@@ -152,15 +167,20 @@ const schema = [
             </p>
           )}
           <div class="button-row guide-hero__actions">
+            {heroUtility && (
+              <a class="button button--large" href={heroUtility.href} data-track="guide-utility" data-context={page.slug}>
+                {heroUtility.label} <span>→</span>
+              </a>
+            )}
             <a
-              class="button button--large"
+              class={heroUtility ? "text-link text-link--light" : "button button--large"}
               href={reviewHref}
               data-track="guide-hero"
               data-context={page.slug}
             >
               {page.primaryCta} <span>→</span>
             </a>
-            <a
+            {!heroUtility && <a
               class="text-link text-link--light"
               href={page.secondaryTarget}
               data-event={
@@ -172,12 +192,16 @@ const schema = [
               data-context={page.slug}
             >
               {page.secondaryCta} <span>↘</span>
-            </a>
+            </a>}
           </div>
           <p class="cta-microcopy">
-            {page.kind === "article"
-              ? "Free guide and tools. Optional specialist help. No guaranteed outcome."
-              : "Free review, not an eligibility verdict. Accurate legitimate inquiries usually need to age off."}
+            {isFraudGuide
+              ? "FTC recovery steps are free. Paid help is optional."
+              : tool
+                ? "Use the tool without uploading a report or choosing a plan."
+                : page.kind === "service"
+                  ? "A specialist will explain what the facts support before you decide."
+                  : "Use the guide for free. Request help if you want a specialist to review your entries."}
           </p>
         </div>
 

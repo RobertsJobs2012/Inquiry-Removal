@@ -81,8 +81,8 @@ const tool = guideToolMode(slug);
 )}
 <style>
   .practical-content {
-    background: #f4f9fc;
-    color: #172033;
+    background: var(--bg-alternate);
+    color: var(--text-body);
   }
   .practical-content__inner {
     display: grid;
@@ -90,9 +90,9 @@ const tool = guideToolMode(slug);
   }
   .practical-block {
     padding: clamp(1.2rem, 3vw, 2.5rem);
-    border: 1px solid #d3e3ec;
+    border: 1px solid var(--border-subtle);
     border-radius: 1.4rem;
-    background: #fff;
+    background: var(--bg-surface);
     min-width: 0;
     box-shadow: 0 12px 36px #0b2b3c08;
   }
@@ -105,7 +105,7 @@ const tool = guideToolMode(slug);
     max-width: 78ch;
     line-height: 1.7;
     margin: 1rem 0;
-    color: #405363;
+    color: var(--text-body);
   }
   .practical-block ul {
     padding-left: 1.4rem;
@@ -117,11 +117,11 @@ const tool = guideToolMode(slug);
     max-width: 100%;
     overflow: auto;
     margin: 1.5rem 0;
-    border: 1px solid #d3e3ec;
+    border: 1px solid var(--border-control);
     border-radius: 0.7rem;
   }
   .practical-table-wrap:focus-visible {
-    outline: 3px solid #147af5;
+    outline: 3px solid var(--focus-ring);
     outline-offset: 3px;
   }
   table {
@@ -134,7 +134,7 @@ const tool = guideToolMode(slug);
   caption {
     text-align: left;
     padding: 1rem;
-    background: #edf6fc;
+    background: var(--bg-tint);
     font-weight: 700;
   }
   th,
@@ -142,17 +142,17 @@ const tool = guideToolMode(slug);
     text-align: left;
     padding: 1rem;
     vertical-align: top;
-    border-bottom: 1px solid #d3e3ec;
+    border-bottom: 1px solid var(--border-subtle);
     overflow-wrap: anywhere;
   }
   thead th {
-    background: #e7f3fc;
-    color: #123b57;
+    background: var(--bg-tint);
+    color: var(--text-heading);
   }
   tbody th {
     width: 27%;
     font-weight: 700;
-    background: #f8fbfd;
+    background: var(--bg-page);
   }
   .practical-links {
     display: flex;
@@ -161,7 +161,7 @@ const tool = guideToolMode(slug);
     margin-top: 1.3rem;
   }
   .practical-links a {
-    color: #075aa5;
+    color: var(--accent-link);
     font-weight: 700;
     text-underline-offset: 4px;
     line-height: 1.6;

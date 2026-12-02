@@ -235,7 +235,7 @@ export const pages: SitePage[] = [
       {
         heading: "How Quickly Can Hard Inquiries Be Removed?",
         body: [
-          "Some removals can appear in as little as seven days. Many cases take longer and clients should allow up to 90 days. Rare, more complicated situations can extend to 120 days because companies and bureaus respond on different schedules.",
+          "Timing depends on the company, bureau, evidence, and whether another step is needed. The bureau’s investigation clock starts when it receives a dispute, not when you request a free review. We don’t promise a removal date.",
         ],
       },
       {

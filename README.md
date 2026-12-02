@@ -20,6 +20,21 @@ npm run build
 
 The production project is intended to use Vercel's GitHub integration. Pushes to the configured production branch deploy automatically; other branches can receive preview deployments.
 
+## Precision Cleared appearance
+
+The semantic colors live in `src/styles/precision-cleared.css`. Use
+`--accent-link` for guidance, `--cta-bg` for primary actions, and
+`--success` only for a confirmed outcome. Do not use white text on lime.
+Geist and Geist Mono are self-hosted Latin variable fonts (OFL-1.1).
+
+`public/appearance.js` resolves System, Light or Dark before the first
+paint. The selector in the desktop header and mobile drawer shares a
+single browser preference. No appearance choice is sent to analytics.
+The announcement can be suppressed per page with `<Header announcement={false} />`.
+Crystal Light intentionally retains navy editorial bands on inner-page
+heroes, closing sections and the footer. Both modes share the same
+forms, analytics, SEO metadata and content.
+
 ## Content status
 
 The design system, responsive layouts, route structure, conversion framework, and compliance-safe placeholder content are implemented. Verified metrics, case evidence, founder content, photography, guarantee terms, intake processing, and final legal language must be supplied and reviewed before public launch.

@@ -10,6 +10,7 @@ import "../styles/responsive-qa.css";
 import "../styles/pricing-tiers.css";
 import "../styles/editorial-polish.css";
 import "../styles/case-file.css";
+import "../styles/precision-cleared.css";
 import Analytics from "@vercel/analytics/astro";
 import SpeedInsights from "@vercel/speed-insights/astro";
 import ExperienceLayer from "../components/ExperienceLayer.astro";
@@ -18,8 +19,7 @@ import AgentAccess from "../components/AgentAccess.astro";
 import AnalyticsConsent from "../components/AnalyticsConsent.astro";
 import { SITE_ORIGIN } from "../data/discovery.mjs";
 import { editorialPlan } from "../data/editorial";
-import displayFontUrl from "@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2?url";
-import editorialFontUrl from "@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2?url";
+import displayFontUrl from "@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url";
 
 interface Props {
   title: string;
@@ -37,7 +37,6 @@ const revision = editorialPlan[Astro.url.pathname];
 const title = revision?.seoTitle ?? Astro.props.title;
 const description = revision?.description ?? Astro.props.description;
 const {
-  theme = "light",
   ogTitle: providedOgTitle = title,
   ogDescription: providedOgDescription = description,
   ogImage = "/og.jpg",
@@ -120,9 +119,10 @@ const serializedSchema = JSON.stringify(schemaGraph).replaceAll("<", "\\u003c");
 ---
 
 <!doctype html>
-<html lang="en" data-theme={theme}>
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
+    <script is:inline src="/appearance.js"></script>
     <meta name="viewport" content="width=device-width" />
     <meta name="generator" content={Astro.generator} />
     <meta name="description" content={description} />
@@ -134,7 +134,7 @@ const serializedSchema = JSON.stringify(schemaGraph).replaceAll("<", "\\u003c");
       <meta name="msvalidate.01" content={bingSiteVerification} />
     )}
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#081B2C" />
+    <meta name="theme-color" content="#F8FAFC" />
     <meta property="og:type" content={resolvedOgType} />
     <meta property="og:locale" content="en_US" />
     <meta property="og:site_name" content="Inquiry Removal" />
@@ -183,7 +183,7 @@ const serializedSchema = JSON.stringify(schemaGraph).replaceAll("<", "\\u003c");
       rel="preload"
       as="font"
       type="font/woff2"
-      href={Astro.url.pathname === "/" ? editorialFontUrl : displayFontUrl}
+      href={displayFontUrl}
       crossorigin
     />
     <title>{title}</title>

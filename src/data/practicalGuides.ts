@@ -461,7 +461,7 @@ export const practicalGuides: Record<string, PracticalSection[]> = {
     {
       heading: "Follow the Experian inquiry, not a generic deletion claim",
       intro:
-        "Use the full Experian report to identify the company and date. Experian's inquiry guidance distinguishes legitimate applications, an unfamiliar creditor, and possible fraud; use its current inquiry-specific assistance rather than assuming a general online dispute fits every case.",
+        "Find the name and date on the Experian report, then ask an unfamiliar company what prompted the check. Experian’s inquiry guide directs readers to its Dispute Center for options and points to the phone number on the report for questions about the inaccurate inquiry.",
       columns: ["Report detail", "Question to resolve", "What helps"],
       rows: [
         [
@@ -514,7 +514,7 @@ export const practicalGuides: Record<string, PracticalSection[]> = {
     {
       heading: "Organize the Equifax entry and its evidence",
       intro:
-        "Equifax's dispute request form has inquiry-removal and incorrect-person/fraud categories. Choose only the reason that fits your records. Consult the current official form for identification, supporting documents and submission details; this checklist is not a substitute for those instructions.",
+        "Start at Equifax’s consumer dispute center, then check the current submission option and any documentation it requests for your type of concern. Use the consumer route, not an inquiry-maintenance form intended for businesses.",
       columns: ["Prepare", "Illustrative record", "Why it matters"],
       rows: [
         [
@@ -1039,6 +1039,21 @@ export const practicalGuides: Record<string, PracticalSection[]> = {
   ],
   "rate-shopping-hard-inquiries": [
     {
+      heading: "FICO and VantageScore 4.0 count shopping differently",
+      intro:
+        "These are scoring rules. They do not remove inquiries from a report or tell you how a lender will assess your application.",
+      columns: ["Model", "Shopping window", "How to read it"],
+      rows: [
+        ["Older FICO versions", "14 days", "Applies to qualifying mortgage, auto, and student loan inquiries."],
+        ["Newer FICO versions", "45 days", "Same qualifying loan types; don't assume every hard check is grouped."],
+        ["VantageScore 4.0", "14 days", "The provider describes grouping inquiries within this window. Don't carry over FICO's loan-type rule."],
+      ],
+      links: [
+        { label: "myFICO: hard inquiries and rate-shopping windows", href: "https://www.myfico.com/credit-education/credit-reports/manage-credit-inquiries" },
+        { label: "VantageScore: how model 4.0 handles inquiries", href: "https://www.vantagescore.com/resources/faqs/" },
+      ],
+    },
+    {
       heading: "Three different meanings of count",
       intro:
         "FICO describes 14-day windows in older versions and 45-day windows in newer versions for qualifying loan shopping. Other models and products can differ. Keep shopping focused and ask which score your lender uses.",
@@ -1163,7 +1178,7 @@ export const practicalGuides: Record<string, PracticalSection[]> = {
   ],
   "24-hour-inquiry-removal": [
     {
-      heading: "Four steps with different owners and clocks",
+      heading: "What you can check before a dispute starts",
       intro:
         "An urgent application does not create a guaranteed deletion deadline. Confirm the actual deadline with your lender and ask what can realistically be done now.",
       columns: ["Step", "Who controls it", "What can be confirmed"],

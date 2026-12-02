@@ -799,7 +799,7 @@ const schema = [
     .proof-ribbon {
       padding: 1.35rem 0 1rem;
       border-bottom: 1px solid #dce6eb;
-      background: #f6f9fb;
+      background: var(--bg-alternate);
     }
     .proof-ribbon__grid {
       display: grid;
@@ -811,16 +811,16 @@ const schema = [
       gap: 0.15rem;
     }
     .proof-ribbon strong {
-      color: #081b2c;
+      color: var(--text-heading);
       font-size: clamp(1.25rem, 2vw, 1.65rem);
     }
     .proof-ribbon span {
-      color: #576d78;
+      color: var(--text-muted);
       font-size: 0.82rem;
     }
     .proof-note {
       margin-top: 0.8rem;
-      color: #7c8d95;
+      color: var(--text-muted);
       font-size: 0.72rem;
     }
     .standard-grid,
@@ -833,7 +833,7 @@ const schema = [
     }
     .section-copy,
     .honest-grid p {
-      color: #536873;
+      color: var(--text-body);
       line-height: 1.8;
     }
     .proof-types {
@@ -843,9 +843,9 @@ const schema = [
     }
     .proof-types article {
       padding: 1.25rem;
-      border: 1px solid #dce6eb;
+      border: 1px solid var(--border-subtle);
       border-radius: 1rem;
-      background: #fff;
+      background: var(--bg-surface);
     }
     .proof-types article > span {
       display: grid;
@@ -854,24 +854,24 @@ const schema = [
       height: 1.9rem;
       margin-bottom: 0.8rem;
       border-radius: 50%;
-      background: #e8f7f2;
-      color: #087a66;
+      background: var(--bg-tint);
+      color: var(--accent-link);
       font-weight: 800;
     }
     .proof-types h3 {
       margin: 0 0 0.45rem;
-      color: #081b2c;
+      color: var(--text-heading);
       font-size: 1rem;
     }
     .proof-types p {
       margin: 0;
-      color: #62757e;
+      color: var(--text-muted);
       font-size: 0.86rem;
       line-height: 1.6;
     }
     .library,
     .bureau-section {
-      background: #f5f8fa;
+      background: var(--bg-alternate);
     }
     .filters {
       display: grid;
@@ -879,29 +879,29 @@ const schema = [
       gap: 0.75rem;
       margin: 2rem 0 1rem;
       padding: 1rem;
-      border: 1px solid #d9e4e9;
+      border: 1px solid var(--border-subtle);
       border-radius: 1rem;
-      background: #fff;
+      background: var(--bg-surface);
     }
     .filters label {
       display: grid;
       gap: 0.4rem;
-      color: #3d5865;
+      color: var(--text-heading);
       font-size: 0.72rem;
       font-weight: 700;
     }
     .filters select {
       min-height: 3rem;
       padding: 0 0.8rem;
-      border: 1px solid #cad8df;
+      border: 1px solid var(--border-control);
       border-radius: 0.7rem;
-      background: #fbfdfe;
-      color: #102b3b;
+      background: var(--bg-input);
+      color: var(--text-heading);
       font: inherit;
     }
     .filter-status {
       margin: 0 0 1.1rem;
-      color: #6f8088;
+      color: var(--text-muted);
       font-size: 0.8rem;
     }
     .case-grid {
@@ -911,9 +911,9 @@ const schema = [
     }
     .case-card {
       overflow: hidden;
-      border: 1px solid #d8e3e8;
+      border: 1px solid var(--border-subtle);
       border-radius: 1.15rem;
-      background: #fff;
+      background: var(--bg-surface);
       box-shadow: 0 1rem 2.5rem rgba(8, 27, 44, 0.05);
     }
     .case-card[hidden] {
@@ -942,19 +942,19 @@ const schema = [
     .case-meta span {
       padding: 0.32rem 0.45rem;
       border-radius: 0.45rem;
-      background: #edf4f7;
-      color: #45616e;
+      background: var(--bg-tint);
+      color: var(--text-body);
       font-size: 0.67rem;
       font-weight: 700;
     }
     .case-card > h3 {
       margin: 0.9rem 1rem 0.35rem;
-      color: #081b2c;
+      color: var(--text-heading);
       font-size: 1.3rem;
     }
     .case-card > p {
       margin: 0.35rem 1rem 1rem;
-      color: #61747d;
+      color: var(--text-body);
       line-height: 1.65;
     }
     .case-story {
@@ -963,7 +963,7 @@ const schema = [
       margin: 1rem;
       padding: 0.9rem;
       border-radius: 0.8rem;
-      background: #f6f9fa;
+      background: var(--bg-alternate);
     }
     .case-story div {
       display: grid;
@@ -971,13 +971,13 @@ const schema = [
     }
     .case-story small,
     .evidence-pair small {
-      color: #1685b9;
+      color: var(--accent-link);
       font-size: 0.6rem;
       font-weight: 800;
       letter-spacing: 0.08em;
     }
     .case-story span {
-      color: #425d69;
+      color: var(--text-body);
       font-size: 0.8rem;
     }
     .evidence-pair {
@@ -988,12 +988,12 @@ const schema = [
     }
     .evidence-pair > div {
       padding: 0.7rem;
-      border: 1px solid #dfe8ec;
+      border: 1px solid var(--border-subtle);
       border-radius: 0.8rem;
     }
     .evidence-pair p {
       margin: 0.55rem 0 0;
-      color: #75868e;
+      color: var(--text-muted);
       font-size: 0.69rem;
     }
     .document {
@@ -1004,7 +1004,7 @@ const schema = [
       margin-top: 0.55rem;
       padding: 0.7rem;
       border-radius: 0.5rem;
-      background: #eef3f5;
+      background: var(--bg-tint);
     }
     .document i {
       display: block;
@@ -1031,8 +1031,8 @@ const schema = [
     }
     .placeholder-note {
       padding: 0.75rem 1rem 1rem;
-      border-top: 1px solid #e8eef1;
-      color: #8b6b35 !important;
+      border-top: 1px solid var(--border-subtle);
+      color: var(--warning) !important;
       font-size: 0.7rem;
     }
     .empty-state {
@@ -1087,15 +1087,15 @@ const schema = [
       padding-top: 2rem;
       border-top: 1px solid rgba(255, 255, 255, 0.09);
       color: #fff;
-      font-family: "Newsreader", serif;
+      font-family: var(--font-display);
       font-size: clamp(2rem, 4vw, 4rem);
     }
     .honest-grid blockquote {
       margin: 1.8rem 0;
       padding: 1.2rem 0 1.2rem 1.2rem;
-      border-left: 3px solid #0fa58a;
-      color: #0b2b3c;
-      font-family: "Newsreader", serif;
+      border-left: 3px solid var(--brand-cobalt);
+      color: var(--text-heading);
+      font-family: var(--font-display);
       font-size: clamp(1.6rem, 3vw, 2.3rem);
       line-height: 1.2;
     }
@@ -1109,29 +1109,29 @@ const schema = [
       display: grid;
       min-height: 14rem;
       padding: 1.3rem;
-      border: 1px solid #d9e4e9;
+      border: 1px solid var(--border-subtle);
       border-radius: 1rem;
-      background: #fff;
+      background: var(--bg-surface);
       color: inherit;
       text-decoration: none;
     }
     .bureau-grid a > span {
-      color: #1685b9;
+      color: var(--accent-link);
       font-size: 0.65rem;
       font-weight: 800;
       letter-spacing: 0.09em;
     }
     .bureau-grid strong {
       margin-top: auto;
-      color: #081b2c;
+      color: var(--text-heading);
       font-size: 1.18rem;
     }
     .bureau-grid p {
-      color: #637680;
+      color: var(--text-body);
       line-height: 1.55;
     }
     .bureau-grid em {
-      color: #087c66;
+      color: var(--accent-link);
       font-size: 0.8rem;
       font-style: normal;
       font-weight: 700;

@@ -54,7 +54,7 @@ const page: SitePage =
                 {
                   heading: "Can Hard Inquiries Be Removed in 24 Hours?",
                   body: [
-                    "A 24-hour removal should not be promised or expected. Some inquiry removals can happen quickly, but Inquiry Removal tells clients that the process may take longer because creditors and credit bureaus respond on different schedules. Our earliest published timing is as little as seven days, not 24 hours.",
+                    "We don’t promise a 24-hour removal. Today you can find the exact entry, check it against your records, and identify who to contact. The company or credit bureau controls its investigation and report updates.",
                   ],
                 },
                 {
@@ -77,7 +77,7 @@ const page: SitePage =
                     heading:
                       "Looking for Hard Inquiry Removal in Arizona or Phoenix?",
                     body: [
-                      "Inquiry Removal serves Arizona consumers through the same nationwide remote process, including people in Phoenix and throughout the state. You can use the service without visiting an office, and the affected Experian, Equifax, and TransUnion reports determine the scope of the work.",
+                      "If you’re in Arizona, start with a remote review. Tell us which reports show the inquiry and what happened so we can discuss whether our service fits your situation.",
                     ],
                   },
                   section,
@@ -96,7 +96,7 @@ const page: SitePage =
                     ...section,
                     heading: "Call or Request Your Free Inquiry Review Online.",
                     body: [
-                      "Call Inquiry Removal or submit the free online inquiry review to discuss the inquiries on your credit reports and the circumstances surrounding them. Do not provide Social Security numbers, dates of birth, report logins, payment information, or other highly sensitive information during the initial conversation or public website form.",
+                      "New to Inquiry Removal? Call to tell us what you see or submit the free online review and choose phone or email for follow-up. Already a client? Call or use the contact method in your service agreement. Don’t send credit reports, account details, or identity documents through the review form.",
                     ],
                   }
                 : section,
@@ -168,6 +168,12 @@ const schema = [
             </p>
             <h1>{page.title}</h1>
             <p>{revision?.supporting ?? page.description}</p>
+            {page.slug === "contact" && (
+              <div class="button-row">
+                <a class="button" href="/free-inquiry-review/?source=%2Fcontact%2F#online-review">{revision?.primaryCta ?? "Start My Free Review"} <span>→</span></a>
+                <a class="text-link text-link--light" href="tel:+16023776626">Call 602-377-6626 <span>↗</span></a>
+              </div>
+            )}
           </div>
           <div class="page-hero-aside">
             {page.aside.map((item) => (

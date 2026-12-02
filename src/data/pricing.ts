@@ -42,7 +42,7 @@ export const PRICING_PLANS = [
     range: "31 or more",
     rangeLabel: "31 or more",
     bestFor:
-      "31 or more inquiries in scope. This tier has no upper count limit.",
+      "31 or more inquiries in scope. We confirm what’s included during your review.",
   },
 ] as const;
 
