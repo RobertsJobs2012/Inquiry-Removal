@@ -274,23 +274,19 @@ body:has(.site-header--announcement) main {
 .site-header.is-scrolled .nav-shell {
   height: 68px;
 }
-.site-header .brand-mark__image--dark {
-  opacity: 1;
+.site-header .brand-mark {
+  background: center / contain no-repeat url("/brand/logo-mark-dark-128.png");
+  background-image: image-set(
+    url("/brand/logo-mark-dark-128.avif") type("image/avif"),
+    url("/brand/logo-mark-dark-128.png") type("image/png")
+  );
 }
-.site-header .brand-mark__image--light {
-  opacity: 0;
-}
-html[data-theme="light"] .site-header .brand-mark__image--dark {
-  opacity: 1;
-}
-html[data-theme="light"] .site-header .brand-mark__image--light {
-  opacity: 0;
-}
-html[data-theme="dark"] .site-header .brand-mark__image--dark {
-  opacity: 0;
-}
-html[data-theme="dark"] .site-header .brand-mark__image--light {
-  opacity: 1;
+html[data-theme="dark"] .site-header .brand-mark {
+  background-image: url("/brand/logo-mark-light-128.png");
+  background-image: image-set(
+    url("/brand/logo-mark-light-128.avif") type("image/avif"),
+    url("/brand/logo-mark-light-128.png") type("image/png")
+  );
 }
 .site-header :is(.desktop-nav, .wordmark, .phone-link) {
   color: var(--text-heading);
@@ -301,7 +297,7 @@ html[data-theme="dark"] .site-header .brand-mark__image--light {
   border-radius: 8px;
 }
 .site-header .desktop-nav a:is(:hover, [aria-current="page"]),
-body .page-jump a.is-active {
+body .page-jump a:is(:hover, :focus-visible, .is-active) {
   background: var(--bg-selected) !important;
   color: var(--accent-link) !important;
   border-color: var(--border-selected) !important;
@@ -348,6 +344,23 @@ body .page-jump a.is-active {
 .site-header .mobile-nav a[aria-current="page"] {
   color: var(--accent-link);
   background: var(--bg-selected);
+}
+.mobile-action-dock {
+  background: var(--bg-glass) !important;
+  border-color: var(--border-subtle) !important;
+  box-shadow: var(--shadow-card) !important;
+}
+.mobile-action-dock > :is(a, button):not(.mobile-action-dock__primary) {
+  background: var(--bg-surface) !important;
+  border-color: var(--border-control) !important;
+  box-shadow: none;
+}
+.mobile-action-dock > :is(a, button):not(.mobile-action-dock__primary):active {
+  background: var(--bg-selected) !important;
+  box-shadow: none;
+}
+.mobile-action-dock > :is(a, button) > span:first-child {
+  color: inherit;
 }
 .appearance-control {
   display: inline-flex;

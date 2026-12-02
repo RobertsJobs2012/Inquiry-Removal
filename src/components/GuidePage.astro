@@ -1,4 +1,5 @@
 ---
+import guideBaseStyles from "../styles/guide-base.css?url";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Header from "./Header.astro";
 import Footer from "./Footer.astro";
@@ -123,6 +124,7 @@ const schema = [
   {schema}
   theme="dark"
 >
+  <link slot="early-styles" rel="stylesheet" href={guideBaseStyles} />
   <Header dark />
   <main
     id="main-content"

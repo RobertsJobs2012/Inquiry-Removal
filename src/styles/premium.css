@@ -100,7 +100,8 @@ body {
 
 /* Motion vocabulary: Reveal */
 [data-reveal] {
-  --reveal-delay: 0ms;
+  --reveal-slot: 0;
+  --reveal-delay: calc(var(--reveal-slot) * 55ms);
   transform: none;
   transition:
     opacity var(--ir-reveal) var(--ir-ease-out) var(--reveal-delay),
@@ -112,6 +113,31 @@ body {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  :is(
+    .situation-grid,
+    .pricing-plan-grid,
+    .included-grid,
+    .bureau-grid,
+    .review-prep-grid,
+    .about-method-grid,
+    .case-grid
+  ) {
+    > [data-reveal]:nth-child(2) {
+      --reveal-slot: 1;
+    }
+    > [data-reveal]:nth-child(3) {
+      --reveal-slot: 2;
+    }
+    > [data-reveal]:nth-child(4) {
+      --reveal-slot: 3;
+    }
+    > [data-reveal]:nth-child(5) {
+      --reveal-slot: 4;
+    }
+    > [data-reveal]:nth-child(n + 6) {
+      --reveal-slot: 5;
+    }
+  }
   [data-reveal].reveal-animate {
     animation: ir-content-reveal var(--ir-reveal) var(--ir-ease-out)
       var(--reveal-delay) backwards;
@@ -1746,7 +1772,7 @@ body {
   }
 
   .mobile-action-dock__primary span:first-child {
-    color: white !important;
+    color: inherit;
     font-size: 0.88rem !important;
   }
 

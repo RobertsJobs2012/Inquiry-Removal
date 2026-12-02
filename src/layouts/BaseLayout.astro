@@ -164,16 +164,16 @@ const serializedSchema = JSON.stringify(schemaGraph).replaceAll("<", "\\u003c");
     <link rel="icon" href="/favicon.ico" />
     <link
       rel="icon"
-      href="/brand/logo-mark-dark.png"
+      href="/brand/logo-mark-dark-128.png"
       type="image/png"
-      sizes="512x512"
+      sizes="128x128"
       media="(prefers-color-scheme: light)"
     />
     <link
       rel="icon"
-      href="/brand/logo-mark-light.png"
+      href="/brand/logo-mark-light-128.png"
       type="image/png"
-      sizes="512x512"
+      sizes="128x128"
       media="(prefers-color-scheme: dark)"
     />
     <link rel="manifest" href="/site.webmanifest" />
@@ -187,6 +187,7 @@ const serializedSchema = JSON.stringify(schemaGraph).replaceAll("<", "\\u003c");
       crossorigin
     />
     <title>{title}</title>
+    <slot name="early-styles" />
   </head>
   <body>
     <a class="skip-link" href="#main-content">

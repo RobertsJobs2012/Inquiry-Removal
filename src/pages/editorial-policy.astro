@@ -150,8 +150,8 @@ const schema = {
     color: #b4d0e2;
   }
   .policy-body {
-    background: #f4f9fc;
-    color: #172033;
+    background: var(--bg-page);
+    color: var(--text-body);
   }
   .policy-grid {
     display: grid;
@@ -161,12 +161,12 @@ const schema = {
   .policy-card {
     min-width: 0;
     padding: clamp(1.3rem, 3vw, 2.5rem);
-    border: 1px solid #d3e3ec;
+    border: 1px solid var(--border-subtle);
     border-radius: 1.4rem;
-    background: #fff;
+    background: var(--bg-surface);
   }
   .policy-number {
-    color: #075aa5;
+    color: var(--accent-link);
     font-weight: 700;
   }
   h2 {
@@ -175,7 +175,7 @@ const schema = {
     margin-block: 1rem;
   }
   .policy-card p {
-    color: #405363;
+    color: var(--text-body);
     line-height: 1.75;
     margin-block: 1rem 0;
   }
@@ -186,7 +186,7 @@ const schema = {
     margin-top: 2rem;
   }
   .policy-links a {
-    color: #075aa5;
+    color: var(--accent-link);
     font-weight: 700;
     text-decoration: underline;
     text-underline-offset: 4px;

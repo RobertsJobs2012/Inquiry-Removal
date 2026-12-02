@@ -168,7 +168,7 @@
   isolation: isolate;
   border: 1px solid var(--surface-edge);
   border-radius: 18px;
-  background-color: #fff;
+  background-color: var(--bg-surface);
   box-shadow: var(--surface-shadow) !important;
   transform: none;
   transition:
